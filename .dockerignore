@@ -1,0 +1,16 @@
+.env
+.env.*
+credentials/
+.venv/
+.git/
+__pycache__/
+*.pyc
+data/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+*.pem
+*.key
+.DS_Store

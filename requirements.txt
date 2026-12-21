@@ -1,0 +1,11 @@
+boto3
+pandas
+pyarrow
+psycopg2-binary
+sqlalchemy
+gspread
+google-auth
+python-dotenv
+tenacity
+pytest
+ruff

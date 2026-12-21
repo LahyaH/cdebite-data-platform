@@ -1,0 +1,40 @@
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+credentials/
+.aws/
+profiles.yml
+*.pem
+*.key
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+crash.log
+
+# dbt
+target/
+dbt_packages/
+logs/
+
+# Local data
+data/
+*.parquet
+*.csv
+
+# macOS
+.DS_Store
+
+# Airflow
+airflow.db
+airflow.cfg
