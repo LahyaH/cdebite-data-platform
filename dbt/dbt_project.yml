@@ -18,8 +18,12 @@ models:
   cdebite:
     staging:
       +materialized: view
+      +schema: cdebite_silver
+
     intermediate:
       +materialized: view
+      +schema: cdebite_silver
+
     marts:
       +materialized: table
-      
+      +schema: cdebite_gold

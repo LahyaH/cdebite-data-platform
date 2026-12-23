@@ -9,3 +9,7 @@ python-dotenv
 tenacity
 pytest
 ruff
+
+google-cloud-storage
+databricks-sdk
+dbt-databricks

@@ -1,4 +1,4 @@
-
+import uuid
 import json
 import os
 from datetime import datetime, timezone
@@ -65,6 +65,19 @@ try:
             query = text(f"SELECT * FROM {schema}.{table}")
 
             df = pd.read_sql(query, connection)
+
+            # Convert UUID values to strings
+            for column in df.columns:
+                df[column] = df[column].map(
+                    lambda value: str(value)
+                    if isinstance(value, uuid.UUID)
+                    else value
+                )
+
+            # Standardise ID columns as strings
+            for column in df.columns:
+                if column.endswith("_id"):
+                    df[column] = df[column].astype("string")
 
             # Add ingestion metadata
             df["_ingested_at"] = ingestion_time
