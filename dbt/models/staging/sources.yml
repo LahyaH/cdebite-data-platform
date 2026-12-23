@@ -1,0 +1,25 @@
+version: 2
+
+sources:
+  - name: bronze
+    database: workspace
+    schema: cdebite_bronze
+
+    tables:
+      # PostgreSQL
+      - name: users
+      - name: restaurants
+      - name: orders
+      - name: order_items
+      - name: payments
+      - name: couriers
+
+      # Google Sheets
+      - name: support_refunds_disputes
+      - name: restaurant_commission_contracts
+      - name: marketing_campaigns_promos
+      - name: courier_shifts_incentives
+
+      # AWS S3
+      - name: app_events
+      - name: driver_gps_pings
