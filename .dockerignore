@@ -14,3 +14,21 @@ data/
 *.pem
 *.key
 .DS_Store
+
+# dbt local configuration and generated files
+dbt/profiles.yml
+dbt/.user.yml
+dbt/logs/
+dbt/target/
+dbt/dbt_packages/
+
+# Raw data files
+**/*.parquet
+
+# Python generated files
+.pytest_cache/
+.ruff_cache/
+
+# Cloud credentials
+.aws/
+.config/gcloud/

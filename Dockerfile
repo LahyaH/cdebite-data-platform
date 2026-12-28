@@ -13,3 +13,6 @@ COPY --chown=airflow:root src/ /opt/airflow/src/
 COPY --chown=airflow:root dags/ /opt/airflow/dags/
 COPY --chown=airflow:root dbt/ /opt/airflow/dbt/
 COPY --chown=airflow:root tests/ /opt/airflow/tests/
+
+# Use the safe dbt profile template
+COPY --chown=airflow:root dbt/profiles.example.yml /opt/airflow/dbt/profiles.yml
