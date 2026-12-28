@@ -8,11 +8,54 @@ PROJECT_DIR = "/opt/airflow"
 PYTHON = "/home/airflow/project_venv/bin/python"
 DBT = "/home/airflow/project_venv/bin/dbt"
 
-default_args = {
+def slack_failure_alert(context):
+    webhook_url = os.getenv("SLACK_WEBHOOK_URL")
+
+    if not webhook_url:
+        logging.warning("Slack webhook is not configured.")
+        return
+
+    task = context["task_instance"]
+
+    message = {
+        "text": (
+            ":rotating_light: *CDEBite Pipeline Failure*\n"
+            f"*DAG:* {task.dag_id}\n"
+            f"*Task:* {task.task_id}\n"
+            f"*Run ID:* {task.run_id}\n"
+            "*Status:* Failed\n"
+            "Please check the Airflow task logs."
+        )
+    }
+
+    try:
+        request = Request(
+            webhook_url,
+            data=json.dumps(message).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST"
+        )
+
+        with urlopen(request, timeout=15) as response:
+            logging.info(
+                "Slack notification sent: %s",
+                response.status
+            )
+
+    except Exception as exc:
+        logging.error(
+            "Slack notification failed: %s",
+            type(exc).__name__
+        )
+
+default_args = default_args = {
     "owner": "cdebite",
     "retries": 2,
     "retry_delay": timedelta(minutes=5),
+    "on_failure_callback": slack_failure_alert,
 }
+    
+
 
 with DAG(
     dag_id="cdebite_data_pipeline",
@@ -77,3 +120,8 @@ with DAG(
     ] >> upload_to_gcs
 
     upload_to_gcs >> load_databricks >> create_bronze_tables >> dbt_build
+
+    import os
+import json
+import logging
+from urllib.request import Request, urlopen
