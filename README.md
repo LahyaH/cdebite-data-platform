@@ -203,4 +203,10 @@ Credentials, environment variables, raw data and local Terraform state files are
 
 ## Author
 
-Data Engineering Capstone Project — December 2026.
+## Author
+
+Lahya Haidula
+
+BSc in Software Development/ Aspiring Data Engineer / AI enthuasist / 
+
+Data Engineering Capstone Project — December 2026 — December 2026.
